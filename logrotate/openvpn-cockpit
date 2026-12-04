@@ -1,0 +1,9 @@
+/path/to/openvpn-cockpit/logs/openvpn.log {
+    su <user> <group>
+    weekly
+    rotate 8
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
