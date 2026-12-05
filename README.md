@@ -2,6 +2,8 @@
 
 Aplikasi Python CLI dan TUI interaktif berbasis `uv`, `Textual`, dan `Rich` untuk mengelola, memantau, dan mendiagnosis koneksi OpenVPN secara real-time.
 
+![OpenVPN Cockpit TUI](docs/screenshots/tui-cockpit.svg)
+
 ## Fitur Utama
 
 - **Cockpit TUI 4-panel**: tampilan terbagi atas panel **Profiles** (ganti profil `.ovpn` langsung secara inline), **Tunnel Info** (state, profil aktif, endpoint, IP `tun0`, IP publik, PID, uptime, status `sudo`), **Traffic** (grafik sparkline RX/TX dan total transfer real-time), serta panel utama bertab.
@@ -142,6 +144,9 @@ uv run --frozen --no-sync pytest -v
 ├── pyproject.toml             # Konfigurasi proyek, dependensi, dan entrypoint CLI
 ├── uv.lock                    # Lockfile dependensi deterministik
 ├── vpn-tui                    # Wrapper launcher cepat berbasis uv
+├── docs/
+│   └── screenshots/
+│       └── tui-cockpit.svg    # Screenshot tampilan TUI Cockpit (data simulasi)
 ├── logrotate/
 │   └── openvpn-cockpit           # Contoh konfigurasi logrotate untuk logs/openvpn.log
 ├── profiles/
