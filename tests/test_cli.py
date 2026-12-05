@@ -306,12 +306,28 @@ def test_default_base_dir_prefers_project_root_over_untrusted_cwd(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    monkeypatch.setattr(Path, "home", lambda: fake_home)
+
+    fake_project = tmp_path / "project"
+    (fake_project / "profiles").mkdir(parents=True)
+    (fake_project / "profiles" / "client.ovpn").write_text(
+        "remote 203.0.113.10 1194\n",
+        encoding="utf-8",
+    )
+    fake_cli = fake_project / "src" / "openvpn_cockpit" / "cli.py"
+    fake_cli.parent.mkdir(parents=True)
+    fake_cli.write_text("", encoding="utf-8")
+    monkeypatch.setattr(cli, "__file__", str(fake_cli))
+
     untrusted_cwd = tmp_path / "untrusted"
     untrusted_cwd.mkdir()
     (untrusted_cwd / "evil.ovpn").write_text("remote 203.0.113.99 1194\n", encoding="utf-8")
 
     monkeypatch.chdir(untrusted_cwd)
     resolved = cli._default_base_dir()
+    assert resolved == fake_project
     assert resolved != untrusted_cwd
 
 
