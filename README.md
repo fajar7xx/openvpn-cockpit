@@ -33,6 +33,16 @@ nano .vpnpass
 
 ## Installation with `uv`
 
+### From GitHub Releases (Recommended)
+
+Install directly from a SemVer release tag without cloning the repository:
+
+```bash
+uv tool install git+https://github.com/fajar7xx/openvpn-cockpit.git@v0.1.0
+```
+
+### From Local Source (Editable)
+
 Sync project dependencies:
 
 ```bash
